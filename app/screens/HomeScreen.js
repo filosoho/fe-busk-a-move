@@ -6,10 +6,10 @@ import {
 	ScrollView,
 	Image,
 	SafeAreaView,
-	Pressable,
 	ImageBackground,
+	Dimensions,
+	Pressable,
 } from 'react-native';
-
 import colours from '../config/colours';
 
 function HomeScreen({ navigation }) {
