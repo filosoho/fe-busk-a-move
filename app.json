@@ -38,11 +38,6 @@
     "web": {
       "favicon": "./app/assets/favicon.png"
     },
-    "extra": {
-      "eas": {
-        "projectId": "108f8db3-3380-4788-a9ce-a3fcd7864de9"
-      }
-    },
     "plugins": [
       [
         "expo-calendar",
@@ -62,6 +57,12 @@
         }
       ],
       "@react-native-community/datetimepicker"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "a14f4410-02aa-46c5-815e-a4814b1468ba"
+      }
+    },
+    "owner": "filosoho"
   }
 }
