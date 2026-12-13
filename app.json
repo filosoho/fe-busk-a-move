@@ -21,14 +21,19 @@
     },
     "android": {
       "config": {
-        "googleMaps": { "apiKey": "REMOVED_GOOGLE_MAPS_KEY" }
+        "googleMaps": {
+          "apiKey": "REMOVED_GOOGLE_MAPS_KEY"
+        }
       },
       "adaptiveIcon": {
         "foregroundImage": "./app/assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
       "package": "com.lukeharrisondev.buskamove",
-      "permissions": ["READ_CALENDAR", "WRITE_CALENDAR"]
+      "permissions": [
+        "READ_CALENDAR",
+        "WRITE_CALENDAR"
+      ]
     },
     "web": {
       "favicon": "./app/assets/favicon.png"
@@ -55,7 +60,8 @@
             }
           }
         }
-      ]
+      ],
+      "@react-native-community/datetimepicker"
     ]
   }
 }
