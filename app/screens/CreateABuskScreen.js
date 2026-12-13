@@ -409,10 +409,17 @@ export default function CreateABuskScreen({ route, navigation }) {
               region={region}
               onPress={handleMapSelect}
             >
-              {selectedLocation.latitude && (
-                <Marker coordinate={selectedLocation} />
+              {selectedLocation.latitude != null && (
+                <Marker
+                  coordinate={selectedLocation}
+                  draggable
+                  onDragEnd={handleMapSelect}
+                />
               )}
             </MapView>
+            <Text style={styles.mapHint}>
+              Tap the map or drag the pin to choose the busk location
+            </Text>
             <Pressable
               style={styles.selectLocationButton}
               onPress={handleSelectLocation}
@@ -474,7 +481,15 @@ export default function CreateABuskScreen({ route, navigation }) {
 
         <Pressable
           style={styles.mapButton}
-          onPress={() => setIsMapModalVisible(true)}
+          onPress={() => {
+            if (selectedLocation.latitude == null) {
+              setSelectedLocation({
+                latitude: region.latitude,
+                longitude: region.longitude,
+              });
+            }
+            setIsMapModalVisible(true);
+          }}
         >
           <Text style={styles.mapButtonText}>Pick Location on Map</Text>
         </Pressable>
@@ -659,6 +674,12 @@ const styles = StyleSheet.create({
   mapButtonText: {
     color: colours.lightText,
     fontSize: 16,
+  },
+  mapHint: {
+    textAlign: "center",
+    marginTop: 10,
+    marginHorizontal: 20,
+    fontSize: 14,
   },
   selectLocationButton: {
     padding: 15,
