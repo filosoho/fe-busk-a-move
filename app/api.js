@@ -1,7 +1,9 @@
 import axios from "axios";
 
 const busksAPI = axios.create({
-  baseURL: "https://be-busk-a-move.onrender.com/api/",
+  baseURL:
+    process.env.EXPO_PUBLIC_API_URL ||
+    "https://be-busk-a-move.onrender.com/api/",
 });
 
 export const fetchAllBusks = (instrumentFilter, sortBy) => {
