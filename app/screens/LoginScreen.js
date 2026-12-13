@@ -206,9 +206,11 @@ function LoginScreen({ navigation }) {
   
     authenticateUser(emailOrUsername, password)
       .then((user) => {
-        AsyncStorage.setItem("isAuthenticated", "true")
+        Promise.all([
+          AsyncStorage.setItem("isAuthenticated", "true"),
+          AsyncStorage.setItem("userId", String(user.user_id)),
+        ])
           .then(() => {
-            
             navigation.navigate("User", {
               screen: "MyProfile",
               params: { userId: user.user_id },

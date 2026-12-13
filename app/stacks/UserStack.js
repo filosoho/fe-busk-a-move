@@ -13,13 +13,18 @@ const Stack = createNativeStackNavigator();
 
 function UserStack({ navigation }) {
 	const [isAuthenticated, setIsAuthenticated] = useState(false);
+	const [userId, setUserId] = useState(null);
 	const [isLoading, setIsLoading] = useState(true);
 
 	const nav = useNavigation();
 
 	useEffect(() => {
-		AsyncStorage.getItem("isAuthenticated").then((flag) => {
-			if (flag === "true") {
+		Promise.all([
+			AsyncStorage.getItem("isAuthenticated"),
+			AsyncStorage.getItem("userId"),
+		]).then(([flag, storedUserId]) => {
+			if (flag === "true" && storedUserId) {
+				setUserId(Number(storedUserId));
 				setIsAuthenticated(true);
 				// nav.reset({index: 0,
 				//     routes:[{name: 'MyProfile'}]
@@ -38,10 +43,14 @@ function UserStack({ navigation }) {
 	}
 
 	return (
-		<Stack.Navigator initialRouteName={isAuthenticated ? "Myprofile" : "Login"}>
+		<Stack.Navigator initialRouteName={isAuthenticated ? "MyProfile" : "Login"}>
 			<Stack.Screen name="Login" component={LoginScreen} />
 			<Stack.Screen name="SignUp" component={SignupScreen} />
-			<Stack.Screen name="MyProfile" component={MyProfileScreen} />
+			<Stack.Screen
+				name="MyProfile"
+				component={MyProfileScreen}
+				initialParams={{ userId }}
+			/>
 			<Stack.Screen
 				name="CreateABusk"
 				component={CreateABuskScreen}
