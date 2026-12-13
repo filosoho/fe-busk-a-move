@@ -209,9 +209,9 @@ function LoginScreen({ navigation }) {
         AsyncStorage.setItem("isAuthenticated", "true")
           .then(() => {
             
-            navigation.reset({
-              index: 0,
-              routes: [{ name: "MyProfile", params: { userId: user.user_id } }],
+            navigation.navigate("User", {
+              screen: "MyProfile",
+              params: { userId: user.user_id },
             });
           })
           .catch((error) => {
