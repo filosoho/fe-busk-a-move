@@ -327,10 +327,15 @@ export default function CreateABuskScreen({ route, navigation }) {
   };
 
   const handleSelectLocation = () => {
+    const { latitude, longitude } = selectedLocation;
+    if (latitude == null || longitude == null) {
+      Alert.alert("Choose a location", "Tap on the map to place a marker first.");
+      return;
+    }
     setForm((prevForm) => ({
       ...prevForm,
-      busk_latitude: selectedLocation.latitude.toString(),
-      busk_longitude: selectedLocation.longitude.toString(),
+      busk_latitude: latitude.toString(),
+      busk_longitude: longitude.toString(),
     }));
     setIsMapModalVisible(false);
   };
