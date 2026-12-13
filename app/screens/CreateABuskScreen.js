@@ -20,7 +20,7 @@ import colours from "../config/colours";
 import { SafeAreaView } from "react-native-safe-area-context";
 import DateTimePickerModal from "react-native-modal-datetime-picker";
 import MapView, { Marker } from "react-native-maps";
-import * as Calendar from "expo-calendar";
+import * as Calendar from "expo-calendar/legacy";
 
 export default function CreateABuskScreen({ route, navigation }) {
   const data = route.params;
