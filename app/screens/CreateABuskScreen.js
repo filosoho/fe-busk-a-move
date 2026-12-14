@@ -20,7 +20,7 @@ import colours from "../config/colours";
 import { SafeAreaView } from "react-native-safe-area-context";
 import DateTimePickerModal from "react-native-modal-datetime-picker";
 import MapView, { Marker } from "react-native-maps";
-import * as Calendar from "expo-calendar";
+import * as Calendar from "expo-calendar/legacy";
 
 export default function CreateABuskScreen({ route, navigation }) {
   const data = route.params;
@@ -327,10 +327,15 @@ export default function CreateABuskScreen({ route, navigation }) {
   };
 
   const handleSelectLocation = () => {
+    const { latitude, longitude } = selectedLocation;
+    if (latitude == null || longitude == null) {
+      Alert.alert("Choose a location", "Tap on the map to place a marker first.");
+      return;
+    }
     setForm((prevForm) => ({
       ...prevForm,
-      busk_latitude: selectedLocation.latitude.toString(),
-      busk_longitude: selectedLocation.longitude.toString(),
+      busk_latitude: latitude.toString(),
+      busk_longitude: longitude.toString(),
     }));
     setIsMapModalVisible(false);
   };
@@ -404,10 +409,17 @@ export default function CreateABuskScreen({ route, navigation }) {
               region={region}
               onPress={handleMapSelect}
             >
-              {selectedLocation.latitude && (
-                <Marker coordinate={selectedLocation} />
+              {selectedLocation.latitude != null && (
+                <Marker
+                  coordinate={selectedLocation}
+                  draggable
+                  onDragEnd={handleMapSelect}
+                />
               )}
             </MapView>
+            <Text style={styles.mapHint}>
+              Tap the map or drag the pin to choose the busk location
+            </Text>
             <Pressable
               style={styles.selectLocationButton}
               onPress={handleSelectLocation}
@@ -469,7 +481,15 @@ export default function CreateABuskScreen({ route, navigation }) {
 
         <Pressable
           style={styles.mapButton}
-          onPress={() => setIsMapModalVisible(true)}
+          onPress={() => {
+            if (selectedLocation.latitude == null) {
+              setSelectedLocation({
+                latitude: region.latitude,
+                longitude: region.longitude,
+              });
+            }
+            setIsMapModalVisible(true);
+          }}
         >
           <Text style={styles.mapButtonText}>Pick Location on Map</Text>
         </Pressable>
@@ -654,6 +674,12 @@ const styles = StyleSheet.create({
   mapButtonText: {
     color: colours.lightText,
     fontSize: 16,
+  },
+  mapHint: {
+    textAlign: "center",
+    marginTop: 10,
+    marginHorizontal: 20,
+    fontSize: 14,
   },
   selectLocationButton: {
     padding: 15,

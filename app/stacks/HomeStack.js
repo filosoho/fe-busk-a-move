@@ -2,6 +2,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import HomeScreen from '../screens/HomeScreen';
 import SignupScreen from '../screens/SignupScreen';
 import BusksScreen from '../screens/BusksScreen';
+import SingleBusk from '../screens/SingleBusk';
 import colours from '../config/colours';
 import LoginScreen from '../screens/LoginScreen';
 import HomeScreenLogged from '../screens/HomeScreenLogged';
@@ -63,6 +64,11 @@ function HomeStack() {
                         options={{ headerShown: false, title: 'Home' }}
                     />
                     <Stack.Screen name="Busks" component={BusksScreen} />
+                    <Stack.Screen
+                        name="SingleBusk"
+                        component={SingleBusk}
+                        options={{ headerShown: false, title: "SingleBusk" }}
+                    />
                 </>
             ) : (
                 <>

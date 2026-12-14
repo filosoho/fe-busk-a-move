@@ -2,41 +2,31 @@
   "expo": {
     "name": "busk-a-move",
     "slug": "busk-a-move",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./app/assets/icon.png",
     "userInterfaceStyle": "light",
-    "splash": {
-      "image": "./app/assets/splash.png",
-      "resizeMode": "cover",
-      "backgroundColor": "#263d42"
-    },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.lukeharrisondev.buskamove",
+      "bundleIdentifier": "com.filosoho.busk",
       "infoPlist": {
         "NSCalendarsUsageDescription": "We need access to your calendar to add events.",
         "NSRemindersUsageDescription": "We need access to your reminders to schedule events."
       }
     },
     "android": {
-      "config": {
-        "googleMaps": { "apiKey": "REMOVED_GOOGLE_MAPS_KEY" }
-      },
       "adaptiveIcon": {
         "foregroundImage": "./app/assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.lukeharrisondev.buskamove",
-      "permissions": ["READ_CALENDAR", "WRITE_CALENDAR"]
+      "package": "com.filosoho.busk",
+      "permissions": [
+        "READ_CALENDAR",
+        "WRITE_CALENDAR"
+      ]
     },
     "web": {
       "favicon": "./app/assets/favicon.png"
-    },
-    "extra": {
-      "eas": {
-        "projectId": "108f8db3-3380-4788-a9ce-a3fcd7864de9"
-      }
     },
     "plugins": [
       [
@@ -55,7 +45,22 @@
             }
           }
         }
+      ],
+      "@react-native-community/datetimepicker",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./app/assets/splash.png",
+          "resizeMode": "cover",
+          "backgroundColor": "#263d42"
+        }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "a14f4410-02aa-46c5-815e-a4814b1468ba"
+      }
+    },
+    "owner": "filosoho"
   }
 }
