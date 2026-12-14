@@ -2,29 +2,24 @@
   "expo": {
     "name": "busk-a-move",
     "slug": "busk-a-move",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "icon": "./app/assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.lukeharrisondev.buskamove",
+      "bundleIdentifier": "com.filosoho.busk",
       "infoPlist": {
         "NSCalendarsUsageDescription": "We need access to your calendar to add events.",
         "NSRemindersUsageDescription": "We need access to your reminders to schedule events."
       }
     },
     "android": {
-      "config": {
-        "googleMaps": {
-          "apiKey": "REMOVED_GOOGLE_MAPS_KEY"
-        }
-      },
       "adaptiveIcon": {
         "foregroundImage": "./app/assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.lukeharrisondev.buskamove",
+      "package": "com.filosoho.busk",
       "permissions": [
         "READ_CALENDAR",
         "WRITE_CALENDAR"
